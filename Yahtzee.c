@@ -7,6 +7,7 @@
 int current_selection = 0;
 int key_pressed = 0; //keycode of last pressed key
 int player_amount = 0; //amount of players that will play
+bool print_big_dices; //whether to print big dices or small dices
 
 struct Player
 {
@@ -161,6 +162,214 @@ void clear_screen()
 	printf("\x1b[1J\x1B[1;1H"); //clear screen and set cursor to top left corner
 }
 
+void make_example_dices(int height, int width, char dices[5][height][width], int dice_val[5], bool big_dices) //makes printable exapmle dices
+{
+	if(big_dices == false) //print small dices
+	{
+		for(int i=0; i<6; i++)
+		{
+			dices[i][0][0]='\332';
+			dices[i][0][1]='\304';
+			dices[i][0][2]='\304';
+			dices[i][0][3]='\304';
+			dices[i][0][4]='\277';
+			
+			dices[i][1][0]='\263';
+			dices[i][1][1]=' ';
+			dices[i][1][2]=48+dice_val[i]; //middle is the value of the dice
+			dices[i][1][3]=' ';
+			dices[i][1][4]='\263';
+			
+			dices[i][2][0]='\300';
+			dices[i][2][1]='\304';
+			dices[i][2][2]='\304';
+			dices[i][2][3]='\304';
+			dices[i][2][4]='\331';
+		}
+	}
+	else //print big dices
+	{
+		for(int i=0; i<6; i++)
+		{
+			dices[i][0][0]='\332'; //first row is the same for all
+			for(int j=1; j<8; j++)
+				dices[i][0][j]='\304';
+			dices[i][0][8]='\277';
+			
+			switch(dice_val[i])
+			{
+				case 1:
+					//second row
+					dices[i][1][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][1][j]=' ';
+					dices[i][1][8]='\263';
+					//third row
+					dices[i][2][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][2][j]=' ';
+					dices[i][2][4]='o';
+					dices[i][2][8]='\263';
+					//fourth row
+					dices[i][3][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][3][j]=' ';
+					dices[i][3][8]='\263';
+					break;
+				case 2:
+					//second row
+					dices[i][1][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][1][j]=' ';
+					dices[i][1][2]='o';
+					dices[i][1][8]='\263';
+					//third row
+					dices[i][2][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][2][j]=' ';
+					dices[i][2][8]='\263';
+					//fourth row
+					dices[i][3][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][3][j]=' ';
+					dices[i][3][6]='o';
+					dices[i][3][8]='\263';
+					break;
+				case 3:
+					//second row
+					dices[i][1][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][1][j]=' ';
+					dices[i][1][2]='o';
+					dices[i][1][8]='\263';
+					//third row
+					dices[i][2][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][2][j]=' ';
+					dices[i][2][4]='o';
+					dices[i][2][8]='\263';
+					//fourth row
+					dices[i][3][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][3][j]=' ';
+					dices[i][3][6]='o';
+					dices[i][3][8]='\263';
+					break;
+				case 4:
+					//second row
+					dices[i][1][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][1][j]=' ';
+					dices[i][1][2]='o';
+					dices[i][1][6]='o';
+					dices[i][1][8]='\263';
+					//third row
+					dices[i][2][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][2][j]=' ';
+					dices[i][2][8]='\263';
+					//fourth row
+					dices[i][3][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][3][j]=' ';
+					dices[i][3][2]='o';
+					dices[i][3][6]='o';
+					dices[i][3][8]='\263';
+					break;
+				case 5:
+					//second row
+					dices[i][1][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][1][j]=' ';
+					dices[i][1][2]='o';
+					dices[i][1][6]='o';
+					dices[i][1][8]='\263';
+					//third row
+					dices[i][2][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][2][j]=' ';
+					dices[i][2][4]='o';
+					dices[i][2][8]='\263';
+					//fourth row
+					dices[i][3][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][3][j]=' ';
+					dices[i][3][2]='o';
+					dices[i][3][6]='o';
+					dices[i][3][8]='\263';
+					break;
+				case 6:
+					//second row
+					dices[i][1][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][1][j]=' ';
+					dices[i][1][2]='o';
+					dices[i][1][4]='o';
+					dices[i][1][6]='o';
+					dices[i][1][8]='\263';
+					//third row
+					dices[i][2][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][2][j]=' ';
+					dices[i][2][8]='\263';
+					//fourth row
+					dices[i][3][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][3][j]=' ';
+					dices[i][3][2]='o';
+					dices[i][3][4]='o';
+					dices[i][3][6]='o';
+					dices[i][3][8]='\263';
+					break;
+			}
+			
+			dices[i][4][0]='\300'; //last row is the same for all
+			for(int j=1; j<8; j++)
+				dices[i][4][j]='\304';
+			dices[i][4][8]='\331';
+		}
+	}
+}
+
+void print_example_dices(bool big_dices) //prints example dices
+{
+	int height, width; //width and height of dices depending on the chosen setting
+	int step_row, step_column; //
+	if(big_dices == false)
+	{
+		height=3;
+		width=5;
+		step_row=7;
+		step_column=6;
+	}
+	else
+	{
+		height=5;
+		width=9;
+		step_row=12;
+		step_column=10;
+	}
+	
+	int dice_val[6];
+	for(int i=0; i<6; i++)
+		dice_val[i]=i+1;
+	
+	char dices[6][height][width]; //contains 6 dice graphics
+	make_example_dices(height, width, dices, dice_val, big_dices);
+	
+	for(int i=0; i<6; i++) //6 dices to print
+	{
+		printf("\x1B[%d;%dH", step_row, (step_column*i)+1); //where to print the top left corner of the next dice
+		for(int j=0; j<height; j++) //how many rows to print
+		{
+			for(int k=0; k<width; k++) //how many columns to print
+				printf("%c", dices[i][j][k]);
+			printf("\n\x1B[%d;%dH", step_row+j+1, (step_column*i)+1); //go to the start of the line below	
+		}
+	}
+	printf("\n");
+}
+
 void roll_dices(int dice_val[5], bool is_kept[5]) //roll dices and save their values
 {
 	srand(time(NULL));
@@ -182,68 +391,231 @@ void print_players(int current_player) //prints players and their current score
 	printf("\n");
 }
 
-void make_dices(char dices[5][3][5], int dice_val[5]) //makes printable dices
+void make_dices(int height, int width, char dices[5][height][width], int dice_val[5]) //makes printable dices
 {
-	for(int i=0; i<5; i++)
+	if(print_big_dices == false) //print small dices
 	{
-		dices[i][0][0]='\332';
-		dices[i][0][1]='\304';
-		dices[i][0][2]='\304';
-		dices[i][0][3]='\304';
-		dices[i][0][4]='\277';
-		
-		dices[i][1][0]='\263';
-		dices[i][1][1]=' ';
-		dices[i][1][2]=48+dice_val[i]; //middle is the value of the dice
-		dices[i][1][3]=' ';
-		dices[i][1][4]='\263';
-		
-		dices[i][2][0]='\300';
-		dices[i][2][1]='\304';
-		dices[i][2][2]='\304';
-		dices[i][2][3]='\304';
-		dices[i][2][4]='\331';
+		for(int i=0; i<5; i++)
+		{
+			dices[i][0][0]='\332';
+			dices[i][0][1]='\304';
+			dices[i][0][2]='\304';
+			dices[i][0][3]='\304';
+			dices[i][0][4]='\277';
+			
+			dices[i][1][0]='\263';
+			dices[i][1][1]=' ';
+			dices[i][1][2]=48+dice_val[i]; //middle is the value of the dice
+			dices[i][1][3]=' ';
+			dices[i][1][4]='\263';
+			
+			dices[i][2][0]='\300';
+			dices[i][2][1]='\304';
+			dices[i][2][2]='\304';
+			dices[i][2][3]='\304';
+			dices[i][2][4]='\331';
+		}
+	}
+	else //print big dices
+	{
+		for(int i=0; i<5; i++)
+		{
+			dices[i][0][0]='\332'; //first row is the same for all
+			for(int j=1; j<8; j++)
+				dices[i][0][j]='\304';
+			dices[i][0][8]='\277';
+			
+			switch(dice_val[i])
+			{
+				case 1:
+					//second row
+					dices[i][1][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][1][j]=' ';
+					dices[i][1][8]='\263';
+					//third row
+					dices[i][2][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][2][j]=' ';
+					dices[i][2][4]='o';
+					dices[i][2][8]='\263';
+					//fourth row
+					dices[i][3][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][3][j]=' ';
+					dices[i][3][8]='\263';
+					break;
+				case 2:
+					//second row
+					dices[i][1][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][1][j]=' ';
+					dices[i][1][2]='o';
+					dices[i][1][8]='\263';
+					//third row
+					dices[i][2][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][2][j]=' ';
+					dices[i][2][8]='\263';
+					//fourth row
+					dices[i][3][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][3][j]=' ';
+					dices[i][3][6]='o';
+					dices[i][3][8]='\263';
+					break;
+				case 3:
+					//second row
+					dices[i][1][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][1][j]=' ';
+					dices[i][1][2]='o';
+					dices[i][1][8]='\263';
+					//third row
+					dices[i][2][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][2][j]=' ';
+					dices[i][2][4]='o';
+					dices[i][2][8]='\263';
+					//fourth row
+					dices[i][3][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][3][j]=' ';
+					dices[i][3][6]='o';
+					dices[i][3][8]='\263';
+					break;
+				case 4:
+					//second row
+					dices[i][1][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][1][j]=' ';
+					dices[i][1][2]='o';
+					dices[i][1][6]='o';
+					dices[i][1][8]='\263';
+					//third row
+					dices[i][2][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][2][j]=' ';
+					dices[i][2][8]='\263';
+					//fourth row
+					dices[i][3][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][3][j]=' ';
+					dices[i][3][2]='o';
+					dices[i][3][6]='o';
+					dices[i][3][8]='\263';
+					break;
+				case 5:
+					//second row
+					dices[i][1][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][1][j]=' ';
+					dices[i][1][2]='o';
+					dices[i][1][6]='o';
+					dices[i][1][8]='\263';
+					//third row
+					dices[i][2][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][2][j]=' ';
+					dices[i][2][4]='o';
+					dices[i][2][8]='\263';
+					//fourth row
+					dices[i][3][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][3][j]=' ';
+					dices[i][3][2]='o';
+					dices[i][3][6]='o';
+					dices[i][3][8]='\263';
+					break;
+				case 6:
+					//second row
+					dices[i][1][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][1][j]=' ';
+					dices[i][1][2]='o';
+					dices[i][1][4]='o';
+					dices[i][1][6]='o';
+					dices[i][1][8]='\263';
+					//third row
+					dices[i][2][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][2][j]=' ';
+					dices[i][2][8]='\263';
+					//fourth row
+					dices[i][3][0]='\263';
+					for(int j=1; j<8; j++)
+						dices[i][3][j]=' ';
+					dices[i][3][2]='o';
+					dices[i][3][4]='o';
+					dices[i][3][6]='o';
+					dices[i][3][8]='\263';
+					break;
+			}
+			
+			dices[i][4][0]='\300'; //last row is the same for all
+			for(int j=1; j<8; j++)
+				dices[i][4][j]='\304';
+			dices[i][4][8]='\331';
+		}
 	}
 }
 
 void print_dices(int dice_val[5], bool is_kept[5]) //prints dices
 {
-	char dices[5][3][5]; //contains 5 3x5 dice graphics
-	make_dices(dices, dice_val);
-	
-	for(int i=0; i<3; i++) //3 rows to print
+	int height, width; //width and height of dices depending on the chosen setting
+	int step; //width of the dice + 1 space for printing side-by-side
+	if(print_big_dices == false)
 	{
-		for(int j=0; j<5; j++) //5 dices to go through
+		height=3;
+		width=5;
+		step=6;
+	}
+	else
+	{
+		height=5;
+		width=9;
+		step=10;
+	}
+	
+	char dices[5][height][width]; //contains 5 dice graphics
+	make_dices(height, width, dices, dice_val);
+	
+	for(int i=0; i<5; i++) //5 dices to print
+	{
+		printf("\x1B[12;%dH", (step*i)+1); //where to print the top left corner of the next dice
+		for(int j=0; j<height; j++) //how many rows to print
 		{
-			if(current_selection-13 == j && is_kept[j] == true) //if the dice is currently selected and kept
+			if(current_selection-13 == i && is_kept[i] == true) //if the dice is currently selected and kept
 			{
-				for(int k=0; k<5; k++) //5 chars per dice's row
-					printf("\x1B[7m\x1B[2m%c\x1B[0m", dices[j][i][k]);
+				for(int k=0; k<width; k++) //how many columns to print
+					printf("\x1B[7m\x1B[2m%c\x1B[0m", dices[i][j][k]);
+				printf("\n\x1B[%d;%dH", 12+j+1, (step*i)+1); //go to the start of the line below
 			}
 			else
 			{
-				if(current_selection-13 == j) //if the dice is currently selected
+				if(current_selection-13 == i) //if the dice is currently selected
 				{
-					for(int k=0; k<5; k++) //5 chars per dice's row
-						printf("\x1B[7m%c\x1B[0m", dices[j][i][k]);
+					for(int k=0; k<width; k++) //how many columns to print
+						printf("\x1B[7m%c\x1B[0m", dices[i][j][k]);
+					printf("\n\x1B[%d;%dH", 12+j+1, (step*i)+1); //go to the start of the line below
 				}
 				else
 				{
-					if(is_kept[j] == true) //if the dice is kept
+					if(is_kept[i] == true) //if the dice is kept
 					{
-						for(int k=0; k<5; k++) //5 chars per dice's row
-							printf("\x1B[2m%c\x1B[0m", dices[j][i][k]);
+						for(int k=0; k<width; k++) //how many columns to print
+							printf("\x1B[2m%c\x1B[0m", dices[i][j][k]);
+						printf("\n\x1B[%d;%dH", 12+j+1, (step*i)+1); //go to the start of the line below
 					}
 					else
 					{
-						for(int k=0; k<5; k++) //5 chars per dice's row
-							printf("%c", dices[j][i][k]);
+						for(int k=0; k<width; k++) //how many columns to print
+							printf("%c", dices[i][j][k]);
+						printf("\n\x1B[%d;%dH", 12+j+1, (step*i)+1); //go to the start of the line below
 					}
 				}
 			}
-			printf(" ");
 		}
-		printf("\n");
 	}
 	printf("\n");
 }
@@ -316,52 +688,12 @@ void print_categories(int current_player) //prints categories and players score 
 	printf("\n\n\n"); //make a small gap before printing dices
 }
 
-void sort_dices(int dice_value[5], int sorted_dice[5]) //sort dices from smallest to biggest number
-{
-	int temp;
-	
-	for(int i=0; i<5; i++) //get all the values from dice_value to sorted_value
-		sorted_dice[i]=dice_value[i];
-		
-	for(int i=0; i<4; i++) //bubble sort my beloved
-	{
-		for(int j=0; j<5-i; j++)
-		{
-			if(sorted_dice[j]>sorted_dice[j+1])
-			{
-				temp=sorted_dice[j+1];
-				sorted_dice[j+1]=sorted_dice[j];
-				sorted_dice[j]=temp;
-			}
-		}
-	}
-}
-
 void check_amount_of_same_dice(int dice_value[5], int amount_of_same_dice[6]) //checker for amount of ones, two etc, rolled
 {
 	//for each 5 dices check which number it has and increse it by one
 	//dice_value[i]-1, because 1 -> [0], 2 -> [1], etc.
 	for(int i=0; i<5; i++)
 		amount_of_same_dice[dice_value[i]-1]++;
-}
-
-bool small_straight_checker(int start_num, int dice[5]) //checks if rolled dice have a small straight
-{
-	int current_num = start_num-1; //current number to check for (-1 at start for loop logic)
-	int straight_counter = 0; //has to be at least 4 for it to be a small straight
-	for(int i=0; i<5; i++)
-	{
-		//if current dice value is bigger by 1 than current number then increase the counter
-		if(dice[i] == current_num+1)
-		{
-			straight_counter++;
-			current_num++;
-		}
-		//if the number is equal then it might be something like 2-3-3-4-5, which is still valid
-	}
-	if(straight_counter >= 4)
-		return true;
-	return false;
 }
 
 bool yahtzee_checker(int dice_value[5]) //checks if player rolled a yahtzee
@@ -379,7 +711,7 @@ int points_adder(int current_player, int dice_value[5]) //adds points after the 
 	int temp_score=0; //points to add to total
 	int temp_bonus=0; //bonus points to add to total
 	int upper_section_bonus_check=0; //variable for upper section bonus check
-	int sorted_dice[5]; //sorted values of the dices
+	//int sorted_dice[5]; //sorted values of the dices, which I would use but this code hates sorted dices for some reason
 	int amount_of_same_dice[6]={0}; //how many ones, twos etc. has been rolled
 	//check if player selected an already used option
 	if(players[current_player].is_used[current_selection] == true)
@@ -475,19 +807,48 @@ int points_adder(int current_player, int dice_value[5]) //adds points after the 
 			break;
 		case 10: //small straight
 			//30 points if 1-2-3-4 or 2-3-4-5 or 3-4-5-6, else 0
-			sort_dices(dice_value, sorted_dice);
+			//sorting and checking the values of each sorted dice sometimes doesn't work for reasons only God knows
+			//this might also be the worst code I've ever written
+			check_amount_of_same_dice(dice_value, amount_of_same_dice);
 			//check for 1-2-3-4
-			if(small_straight_checker(1, sorted_dice)==true)
+			if
+			(
+				(amount_of_same_dice[0] == 1 || amount_of_same_dice[0] == 2)
+				&&
+				(amount_of_same_dice[1] == 1 || amount_of_same_dice[1] == 2)
+				&&
+				(amount_of_same_dice[2] == 1 || amount_of_same_dice[2] == 2)
+				&&
+				(amount_of_same_dice[3] == 1 || amount_of_same_dice[3] == 2)
+			)
 				temp_score=30;
 			else
 			{
 				//check for 2-3-4-5
-				if(small_straight_checker(2, sorted_dice)==true)
+				if
+				(
+					(amount_of_same_dice[1] == 1 || amount_of_same_dice[1] == 2)
+					&&
+					(amount_of_same_dice[2] == 1 || amount_of_same_dice[2] == 2)
+					&&
+					(amount_of_same_dice[3] == 1 || amount_of_same_dice[3] == 2)
+					&&
+					(amount_of_same_dice[4] == 1 || amount_of_same_dice[4] == 2)
+				)
 					temp_score=30;
 				else
 				{
 					//check for 3-4-5-6
-					if(small_straight_checker(3, sorted_dice)==true)
+					if
+					(
+						(amount_of_same_dice[2] == 1 || amount_of_same_dice[2] == 2)
+						&&
+						(amount_of_same_dice[3] == 1 || amount_of_same_dice[3] == 2)
+						&&
+						(amount_of_same_dice[4] == 1 || amount_of_same_dice[4] == 2)
+						&&
+						(amount_of_same_dice[5] == 1 || amount_of_same_dice[5] == 2)
+					)
 						temp_score=30;
 				}
 			}
@@ -678,6 +1039,7 @@ void game_customization() //choose amount of players and their names
 	}
 	while(temp==0 || (player_amount<1 || player_amount>4));
 	fflush(stdin);
+	
 	clear_screen();
 	for(int i=0; i<player_amount; i++) //ask for each player's name
 	{
@@ -693,6 +1055,30 @@ void game_customization() //choose amount of players and their names
 		players[i].upper_section_bonus_added=false; //"zero" bonus for upper section
 		clear_screen();
 	}
+	
+	clear_screen();
+	//ask if the player wants small or big dices
+	char menu_options[2][16]; //array with all menu entries
+	strcpy(menu_options[0],"Small\n");
+	strcpy(menu_options[1],"Large");
+	current_selection = 0;
+	do
+	{
+		printf("Which dice style do you want to use?\n");
+		print_options(2, 16, menu_options);
+		printf("\nSelect with arrows and confirm with enter.\n\n");
+		printf("Small dices:\n");
+		print_example_dices(false);
+		printf("Big dices:\n");
+		print_example_dices(true);
+		evaluate_input(0, 1);
+		clear_screen();
+	}
+	while(key_pressed != 13); //do loop while player hasn't selected an option
+	if(current_selection == 0)
+		print_big_dices = false;
+	else
+		print_big_dices = true;
 	game();
 }
 
