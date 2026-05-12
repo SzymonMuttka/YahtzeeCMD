@@ -456,6 +456,7 @@ int points_adder(int current_player, int dice_value[5]) //adds points after the 
 			break;
 		case 9: //full house
 			//25 points if there are 2 dices with the same number and 3 dices with another number, else 0
+			check_amount_of_same_dice(dice_value, amount_of_same_dice);
 			for(int i=0; i<6; i++)
 			{
 				if(amount_of_same_dice[i]==2) //look for 2 of the same dice
@@ -493,12 +494,13 @@ int points_adder(int current_player, int dice_value[5]) //adds points after the 
 			break;
 		case 11: //large straight
 			//40 points if 1-2-3-4-5 or 2-3-4-5-6, else 0
-			sort_dices(dice_value, sorted_dice);
+			//sorting and checking the values of each sorted dice doesn't work for reasons only God knows
+			check_amount_of_same_dice(dice_value, amount_of_same_dice);
 			if
 			(
-				(sorted_dice[0]==1 && sorted_dice[1]==2 && sorted_dice[2]==3 && sorted_dice[3]==4 &&sorted_dice[4]==5)
+				(amount_of_same_dice[0]==1 && amount_of_same_dice[1]==1 && amount_of_same_dice[2]==1 && amount_of_same_dice[3]==1 && amount_of_same_dice[4]==1)
 				||
-				(sorted_dice[0]==2 && sorted_dice[1]==3 && sorted_dice[2]==4 && sorted_dice[3]==5 &&sorted_dice[4]==6)
+				(amount_of_same_dice[1]==1 && amount_of_same_dice[2]==1 && amount_of_same_dice[3]==1 && amount_of_same_dice[4]==1 && amount_of_same_dice[5]==1)
 			)
 				temp_score=40;
 			break;
